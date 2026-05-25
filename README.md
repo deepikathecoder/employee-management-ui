@@ -1,70 +1,319 @@
-# Getting Started with Create React App
+# Employee Management System - Frontend UI
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern Employee Management System frontend built using **React.js** for managing employee records with a clean and responsive UI.
 
-## Available Scripts
+This application allows users to:
 
-In the project directory, you can run:
+- View employee list
+- Add new employees
+- Edit employee details
+- Delete employees
+- Integrate with Spring Boot backend APIs
+- Perform CRUD operations with MySQL persistence
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Frontend
 
-### `npm test`
+- React.js
+- React Router DOM
+- Axios
+- Bootstrap 5
+- React Icons
+- JavaScript (ES6)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Backend (Integrated)
 
-### `npm run build`
+- Java 21
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- MySQL
+- Maven
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 📂 Project Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```text
+src
+│── components
+│   └── Navbar.js
+│
+│── pages
+│   ├── EmployeeList.js
+│   ├── AddEmployee.js
+│   └── EditEmployee.js
+│
+│── services
+│   └── EmployeeService.js
+│
+│── App.js
+│── index.js
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## ✨ Features
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 1. Employee List
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Displays all employees in a modern dashboard table.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Features:
+- Responsive table
+- Clean UI
+- Edit employee
+- Delete employee
+- Add employee navigation
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 2. Add Employee
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Users can:
 
-### Code Splitting
+- Add employee name
+- Email
+- Department
+- Salary
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+API Used:
 
-### Analyzing the Bundle Size
+```http
+POST /api/employees
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+### 3. Edit Employee
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Users can update employee information.
 
-### Advanced Configuration
+Implemented using:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```http
+PATCH /api/employees/{id}
+```
 
-### Deployment
+Supports partial updates.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Example:
 
-### `npm run build` fails to minify
+```json
+{
+  "salary": 200000
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+### 4. Delete Employee
+
+Users can remove employees.
+
+API:
+
+```http
+DELETE /api/employees/{id}
+```
+
+---
+
+## 🔄 Application Flow
+
+```text
+Employee List
+      ↓
+Add Employee
+      ↓
+Save Employee
+      ↓
+Spring Boot API
+      ↓
+MySQL Database
+      ↓
+Updated Employee List
+```
+
+Edit Flow:
+
+```text
+Employee List
+      ↓
+Click Edit
+      ↓
+Load Existing Data
+      ↓
+Update Employee
+      ↓
+PATCH API
+      ↓
+Updated Employee List
+```
+
+Delete Flow:
+
+```text
+Employee List
+      ↓
+Delete Employee
+      ↓
+DELETE API
+      ↓
+Refresh List
+```
+
+---
+
+## 🔌 API Integration
+
+Base URL:
+
+```http
+http://localhost:8080/api/employees
+```
+
+Implemented APIs:
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/employees | Get all employees |
+| GET | /api/employees/{id} | Get employee by id |
+| POST | /api/employees | Create employee |
+| PATCH | /api/employees/{id} | Update employee |
+| DELETE | /api/employees/{id} | Delete employee |
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone Repository
+
+```bash
+git clone <your-repository-url>
+```
+
+---
+
+### 2. Navigate to Project
+
+```bash
+cd employee-management-ui
+```
+
+---
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+### 4. Run React Application
+
+```bash
+npm start
+```
+
+Application runs on:
+
+```http
+http://localhost:3000
+```
+
+---
+
+## 🔧 Required Packages
+
+Install dependencies:
+
+```bash
+npm install react-router-dom
+npm install axios
+npm install bootstrap
+npm install react-icons
+```
+
+---
+
+## 🎨 UI Highlights
+
+- Clean modern dashboard
+- Responsive layout
+- Premium form design
+- Rounded UI components
+- Modern employee table
+- Icon-based actions
+- Professional spacing and typography
+
+---
+
+## 📸 Screens Included
+
+- Employee Dashboard
+- Add Employee Form
+- Edit Employee Form
+- Delete Confirmation
+
+---
+
+## 🧠 Key Concepts Implemented
+
+### React Concepts
+
+- Functional Components
+- Hooks (`useState`, `useEffect`)
+- Routing (`react-router-dom`)
+- Navigation (`useNavigate`)
+- URL Params (`useParams`)
+- API Calls using Axios
+- State Management
+
+### Backend Integration
+
+- REST APIs
+- CRUD Operations
+- PATCH API
+- JSON Request/Response
+- MySQL Persistence
+
+---
+
+## 🔥 Future Enhancements
+
+- JWT Authentication
+- Role-Based Access
+- Search Employee
+- Pagination
+- Sorting
+- Dashboard Analytics
+- Toast Notifications
+- Dark Mode
+
+---
+
+## 👩‍💻 Author
+
+**Deepika Vijay**
+
+Senior Software Engineer | Java | Spring Boot | React | Microservices
+
+GitHub:
+https://github.com/deepikathecoder
+
+LinkedIn:
+https://www.linkedin.com/in/deepika-vijay-783b8825/
+
+---
+
+## ⭐ If you like this project
+
+Star this repository and follow for more projects.
+````
+
+
